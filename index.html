@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Produits par catégorie</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: white url('https://img.freepik.com/premium-photo/vegetables-fruits-assortment-frame-white-wooden-background-vegetarian-healthy-food-concept-food-grocery-shopping-free-space_136401-3924.jpg') no-repeat center center fixed;
+      background-size: cover;
+      background-color: #f9f9f9;
+    }
+
+    .container {
+      background-color: rgba(255,255,255,0.95);
+      padding: 20px 15px;
+      max-width: 900px;
+      margin: 30px auto;
+      box-sizing: border-box;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      min-height: 100vh;
+    }
+
+    /* Cadre titre */
+    .title-box {
+      margin-bottom: 30px;
+      padding: 12px 18px;
+      border: 3px solid #4CAF50;
+      border-radius: 25px;
+      background-color: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    .title-box h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #2E7D32;
+      font-weight: bold;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      letter-spacing: 1.1px;
+    }
+
+    /* Grille principale : catégories côte à côte */
+    .categories-grid {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 5px;
+      min-width: 700px;
+    }
+
+    /* Chaque colonne catégorie */
+    .category-column {
+      min-width: 130px;
+      max-width: 130px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      user-select: none;
+    }
+
+    /* Bouton catégorie (juste cadre texte) */
+    .category-btn {
+      width: 100%;
+      padding: 8px 5px;
+      border-radius: 25px;
+      background-color: #eee;
+      color: #333;
+      font-weight: bold;
+      font-size: 15px;
+      text-align: center;
+      cursor: default;
+      border: none;
+      user-select: none;
+    }
+
+    /* Colonne des produits sous chaque catégorie */
+    .products-column {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #fff;
+      border-radius: 15px;
+      padding: 10px 8px;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.08);
+      max-height: 320px;
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+
+    /* Cadre produit individuel */
+    .product-card {
+      display: flex;
+      flex-direction: column; /*empilement vertical*/
+      align-items: center;
+      gap: 8px;
+      border-radius: 10px;
+      background-color: #fafafa;
+      padding: 10px 12px;
+      box-shadow: 0 0 4px rgba(0,0,0,0.05);
+      border: 1px solid #ddd;
+      user-select: none;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Image produit */
+    .product-card img {
+      width: 80px;
+      height: 60px;
+      border-radius: 2px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    /* Nom produit */
+    .product-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: #333;
+      flex-grow: 1;
+      text-align: left;
+    }
+
+    /* Prix produit */
+    .product-price {
+      font-weight: bold;
+      color: green;
+      font-size: 13px;
+      min-width: auto;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .categories-grid {
+        min-width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .category-column {
+        min-width: 45%;
+        max-width: none;
+        margin-bottom: 20px;
+      }
+      .products-column {
+        max-height: none;
+        overflow-y: visible;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .category-column {
+        min-width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title-box">
+      <h1>Nos produits de saisons disponibles</h1>
+    </div>
+
+    <div class="categories-grid">
+      <!-- Légumes -->
+      <div class="category-column">
+        <div class="category-btn">Légumes</div>
+        <div class="products-column">
+          <div class="product-card">
+            <img src="https://th.bing.com/th/id/R.efdcf842347d2988ace739c275dd0a7b?rik=UiOrQpaGbWY5zw&pid=ImgRaw&r=0" alt="Carotte" />
+            <div class="product-name">Carotte</div>
+            <div class="product-price">1 €/kg</div>
+          </div>
+          <div class="product-card">
+            <img src="https://th.bing.com/th/id/R.6ef8958ab181f227d9f6c76e983ddd05?rik=%2fOvMExOuxbKMCA&riu=http%3a%2f%2fwww.lessaveursdechailly.com%2fwp-content%2fuploads%2fconcombres.jpg&ehk=tjNrDu8eAK%2bMabEYLzcnxj%2bCTBLLuijkcTXntiub1q8%3d&risl=&pid=ImgRaw&r=0" alt="Concombre" />
+            <div class="product-name">Concombre</div>
+            <div class="product-price">1,8 €/kg</div>
+          </div>
+          <div class="product-card">
+            <img src="https://th.bing.com/th/id/R.817695447a8903272085e62a9621699b?rik=DZOrf6ay0xMmUQ&pid=ImgRaw&r=0" alt="Salade" />
+            <div class="product-name">Salade</div>
+            <div class="product-price">1,5 €/pièce</div>
+          </div>
+          <div class="product-card">
+            <img src="https://th.bing.com/th/id/R.fc3349e61fadbcbb5761090a391c4609?rik=h0GRb2l0J1SM8g&riu=http%3a%2f%2fwww.cuisine-de-bebe.com%2fwp-content%2fuploads%2fla-blette-copie.jpg&ehk=pxnJF3nWAsuecdS2HC9P2SH45pkeELF%2bMxc9fhJZBOs%3d&risl=&pid=ImgRaw&r=0&sres=1&sresct=1" alt="Blette"/>
+            <div class="product-name"> Blette</div>
+            <div class="product-price"> 1,6 €/kg</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fruits -->
+      <div class="category-column">
+        <div class="category-btn">Fruits</div>
+        <div class="products-column">
+          <div class="product-card">
+            <img src="https://th.bing.com/th/id/R.ebde36c51e47be8d993c37877dff390f?rik=bxbhm06wsAyq%2bQ&pid=ImgRaw&r=0" alt="Pomme" />
+            <div class="product-name">Pomme</div>
+            <div class="product-price">2,5 €/kg</div>
+          </div>
+          <div class="product-card">
+            <img src="https://tse4.mm.bing.net/th/id/OIP.HttRGxK-yQdzLMosPcy8MgHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Pêche" />
+            <div class="product-name">Pêche</div>
+            <div class="product-price">2,8 €/kg</div>
+          </div>
+          <div class="product-card">
+            <img src="https://cdn.pixabay.com/photo/2017/01/20/15/06/orange-1995056_1280.jpg" alt="Orange" />
+            <div class="product-name">Orange</div>
+            <div class="product-price">3 €/kg</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Céréales -->
+      <div class="category-column">
+        <div class="category-btn">Céréales</div>
+        <div class="products-column">
+          <div class="product-card">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.rc9933PDGrvJoKmzIseonAHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Farine de blé" />
+            <div class="product-name">Farine de blé</div>
+            <div class="product-price">1,5 € / paquet</div>
+          </div>
+          <div class="product-card">
+            <img src="https://tse4.mm.bing.net/th/id/OIP.jMhkEqx4AGXQ4xy08o3PiQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Farine de sarrasin" />
+            <div class="product-name">Farine de sarrasin</div>
+            <div class="product-price">2,2 € / pièce</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jus -->
+      <div class="category-column">
+        <div class="category-btn">Jus</div>
+        <div class="products-column">
+          <div class="product-card">
+            <img src="https://th.bing.com/th/id/R.8f0399d02018b25c2d6e933a00bb2b83?rik=C6fykjk57uSdKA&pid=ImgRaw&r=0" alt="Jus d'orange" />
+            <div class="product-name">Jus d'orange</div>
+            <div class="product-price">2 € / litre</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Œufs -->
+      <div class="category-column">
+        <div class="category-btn">Œufs</div>
+        <div class="products-column">
+          <div class="product-card">
+            <img src="https://th.bing.com/th/id/R.8b32fc3fef31e0d6d9a3c7b82836b0e7?rik=XWIHy3cOqfZi4A&riu=http%3a%2f%2fwww.cuisinetamere.fr%2fwp-content%2fuploads%2foeuf.jpg&ehk=8CtVHvvqYBxavWBmKZu49u0tsXx6HDvkcJgYxvNL1m8%3d&risl=&pid=ImgRaw&r=0" alt="Œufs fermiers" />
+            <div class="product-name">Œufs fermiers</div>
+            <div class="product-price">3 € / douzaine</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
